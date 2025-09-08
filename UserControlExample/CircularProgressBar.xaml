@@ -5,8 +5,31 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:UserControlExample"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+             d:DesignHeight="100" d:DesignWidth="100">
+    <Viewbox>
+        <Grid Width="100" Height="100">
+            <!-- Фон круга -->
+            <Ellipse Stroke="LightGray" StrokeThickness="5" Fill="Transparent"/>
+
+            <!-- Прогресс -->
+            <Path Stroke="Blue" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  RenderTransformOrigin="0.5,0.5">
+                <Path.Data>
+                    <PathGeometry>
+                        <PathFigure StartPoint="50,100">
+                            <ArcSegment Point="{Binding ArcEndPoint, RelativeSource={RelativeSource AncestorType=local:CircularProgressBar}}" 
+                                        Size="50,50" SweepDirection="Clockwise" 
+                                        IsLargeArc="{Binding LargeArcFlag, RelativeSource={RelativeSource AncestorType=local:CircularProgressBar}}"/>
+                        </PathFigure>
+                    </PathGeometry>
+                </Path.Data>                
+            </Path>
+
+            <!-- Текст с процентом -->
+            <TextBlock Text="{Binding PercentageText, RelativeSource={RelativeSource AncestorType=local:CircularProgressBar}}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"/>
+        </Grid>
+    </Viewbox>
 </UserControl>
