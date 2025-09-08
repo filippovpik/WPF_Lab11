@@ -143,10 +143,10 @@ namespace UserControlExample
             PercentageText = $"{(percentage * 100):F0}%";
 
             //Присваиваем ArcX из слайдера
-            ArcX = 50*Math.Cos(Math.PI*(-Value/100*360+270)/180)+50;
+            ArcX = 50 * Math.Cos(Math.PI * (-Value / 100 * 360 + 270) / 180) + 50;
 
             //Вычисляем ArcY по формуле
-            ArcY = 50-50*Math.Sin(Math.PI*(-Value/100*360+270)/180);
+            ArcY = 50 - 50 * Math.Sin(Math.PI * (-Value / 100 * 360 + 270) / 180);
 
             //Присваиваем точку дуги
             ArcEndPoint = new Point(ArcX, ArcY);

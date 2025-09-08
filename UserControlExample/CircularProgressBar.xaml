@@ -22,7 +22,7 @@
                                         IsLargeArc="{Binding LargeArcFlag, RelativeSource={RelativeSource AncestorType=local:CircularProgressBar}}"/>
                         </PathFigure>
                     </PathGeometry>
-                </Path.Data>                
+                </Path.Data>
             </Path>
 
             <!-- Текст с процентом -->
